@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Gundi &amp; Gunda World | RIYAN SMM</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0e1526;
+      --panel-2: #151f38;
+      --border: #233154;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #f43f5e;
+      --gold: #facc15;
+      --warning: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Welcome Splash Overlay */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.2), rgba(7, 11, 20, 0.97) 65%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(6px);
+    }
+    .welcome-overlay.hidden { display: none; }
+    .welcome-box {
+      max-width: 560px;
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid #33487a;
+      border-radius: 18px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .welcome-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .welcome-title {
+      margin: 0;
+      font-size: 1.85rem;
+      line-height: 1.2;
+      font-weight: 800;
+      background: linear-gradient(90deg, #38bdf8, #f43f5e, #facc15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .welcome-desc {
+      margin: 12px 0 22px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+    .btn-enter {
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: #04101d;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 13px 22px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* Top Welcome Banner inside Panel */
+    .world-banner {
+      background: linear-gradient(90deg, rgba(244, 63, 94, 0.16), rgba(56, 189, 248, 0.16));
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #fde68a;
+    }
+
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: #04101d;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .brand-title { font-size: 1.15rem; font-weight: 700; margin: 0; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: auto;
+    }
+    .pill.active, .pill:hover { border-color: var(--primary); color: var(--primary); }
+    .balance-chip {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .container { max-width: 1200px; margin: 20px auto; padding: 0 16px 40px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .stats-grid { grid-template-columns: 1fr; } }
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-val { font-size: 1.3rem; font-weight: 700; margin-top: 6px; }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title { margin: 0; font-size: 1.02rem; font-weight: 700; }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 12px 0 6px;
+      font-weight: 600;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    input, select { background: var(--panel-2); color: var(--text); }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      color: #04101d;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+    .btn-primary:hover { background: var(--primary-dark); color: #fff; }
+    .btn-outline {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-refill {
+      width: auto;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--warning);
+      color: #111827;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .calc-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 14px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+    .upi-card {
+      background: var(--panel-2);
+      border: 1px dashed #3b82f6;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+    .console-box {
+      margin-top: 14px;
+      background: #060911;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: #bae6fd;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .table-box {
+      max-height: 360px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th {
+      background: var(--panel-2);
+      color: var(--muted);
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+    }
+    .status-tag {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <!-- Welcome Entry Screen -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-box">
+      <div class="welcome-kicker">RIYAN SMM OFFICIAL</div>
+      <h1 class="welcome-title">Welcome to Gundi &amp; Gunda World</h1>
+      <p class="welcome-desc">
+        Step into Gundi &amp; Gunda World to explore Telegram Views &amp; Members, Instagram, YouTube, Facebook, Twitter, TikTok, and digital services.
+      </p>
+      <button type="button" class="btn-enter" id="enterPanelBtn">Enter Services Panel</button>
+    </div>
+  </div>
+
+  <!-- Persistent Welcome Banner -->
+  <div class="world-banner">
+    Welcome to Gundi &amp; Gunda World — RIYAN SMM Services Hub
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <span class="brand-badge">SMM</span>
+        <div>
+          <p class="brand-title">RIYAN SMM</p>
+          <span class="brand-sub">Welcome to Gundi &amp; Gunda World</span>
+        </div>
+      </div>
+      <div class="nav-pills">
+        <button type="button" class="pill active" onclick="scrollToSection('newOrderCard')">New Order</button>
+        <button type="button" class="pill" onclick="scrollToSection('servicesCard')">Services</button>
+        <button type="button" class="pill" onclick="scrollToSection('ordersCard')">Orders</button>
+        <button type="button" class="pill" onclick="scrollToSection('fundsCard')">Add Funds</button>
+        <button type="button" class="pill" onclick="reopenWelcome()">Welcome</button>
+        <span class="balance-chip" id="topBalance">Balance: ₹0.00</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Account Balance</div>
+        <div class="stat-val" id="statBalance">₹0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Available Services</div>
+        <div class="stat-val" id="statServices">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Orders</div>
+        <div class="stat-val" id="statOrders">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">API Endpoint</div>
+        <div class="stat-val" style="font-size:0.88rem;color:var(--primary)">socialfanss.com/api/v2</div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div>
+        <div class="card" id="newOrderCard">
+          <div class="card-head">
+            <h2 class="card-title">New Order</h2>
+            <span style="font-size:0.78rem;color:var(--muted)">Gundi &amp; Gunda World</span>
+          </div>
+          <form id="orderForm">
+            <label for="categorySelect">Category</label>
+            <select id="categorySelect">
+              <option value="ALL">All Categories</option>
+              <option value="Telegram">Telegram</option>
+              <option value="Instagram">Instagram</option>
+              <option value="YouTube">YouTube</option>
+              <option value="Facebook">Facebook</option>
+              <option value="Twitter">Twitter</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Other">Digital / Height / Other</option>
+            </select>
+
+            <label for="serviceSelect">Service</label>
+            <select id="serviceSelect"></select>
+
+            <label for="linkInput">Link</label>
+            <input id="linkInput" type="text" placeholder="https://t.me/yourchannel/12 or profile URL" required />
+
+            <label for="qtyInput">Quantity</label>
+            <input id="qtyInput" type="number" min="1" value="100" required />
+
+            <div class="calc-box" id="summaryBox"></div>
+
+            <button type="submit" class="btn-primary">Submit Order</button>
+          </form>
+          <div class="console-box" id="consoleOutput">Welcome to Gundi &amp; Gunda World. Set CONFIG.API_KEY in code for live API calls.</div>
+        </div>
+
+        <div class="card" id="ordersCard">
+          <div class="card-head">
+            <h2 class="card-title">Order History &amp; Refill</h2>
+            <span style="font-size:0.78rem;color:var(--muted)">Recent Orders</span>
+          </div>
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Service</th>
+                  <th>Qty</th>
+                  <th>Charge</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" id="fundsCard">
+          <div class="card-head">
+            <h2 class="card-title">Add Funds (Manual UPI)</h2>
+            <span style="font-size:0.78rem;color:var(--muted)">INR (₹)</span>
+          </div>
+          <div class="upi-card">
+            <div><strong>UPI ID:</strong> Haquedeepika@fam</div>
+            <div>Send payment via any UPI app and enter the amount below to credit your panel balance.</div>
+          </div>
+
+          <label for="fundAmount">Amount (₹)</label>
+          <input id="fundAmount" type="number" min="1" step="0.01" placeholder="100.00" />
+
+          <label for="fundRef">UTR / Reference ID (Optional)</label>
+          <input id="fundRef" type="text" placeholder="Enter UPI UTR number" />
+
+          <button type="button" class="btn-primary" id="addFundBtn">Add Balance</button>
+          <button type="button" class="btn-outline" id="testApiBtn">Test Supplier API (Balance)</button>
+        </div>
+
+        <div class="card" id="servicesCard">
+          <div class="card-head">
+            <h2 class="card-title">Services List</h2>
+            <span id="visibleServicesBadge" style="font-size:0.78rem;color:var(--muted)">0 items</span>
+          </div>
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Service Name</th>
+                  <th>Rate</th>
+                </tr>
+              </thead>
+              <tbody id="servicesTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      API_URL: "https://socialfanss.com/api/v2",
+      API_KEY: "YOUR_SOCIALFANSS_API_KEY",
+      SERVICES: [
+        // Telegram
+        { id: 7346, name: "Telegram Channel/Group Members (No Refill) - 10k/D", category: "Telegram", rate: 35.25, min: 100, max: 500000 },
+        { id: 7423, name: "Telegram Channel/Group Members [Stable one] 30days RG - 50k/day", category: "Telegram", rate: 26.78, min: 500, max: 70000 },
+        { id: 7225, name: "Telegram Post Views [Working Good] - 500k/D Speed", category: "Telegram", rate: 0.29, min: 10, max: 100000 },
+        { id: 7339, name: "Telegram Post Views [1 Post]", category: "Telegram", rate: 0.29, min: 10, max: 100000 },
+        { id: 7269, name: "Telegram Channel/Group Members [30days RG] - 50k/day", category: "Telegram", rate: 186.28, min: 100, max: 100000 },
+        { id: 2480, name: "Telegram Post View - LAST 50 POST [5M]", category: "Telegram", rate: 32.49, min: 10, max: 120000 },
+        { id: 2476, name: "Telegram Post View - LAST 1 POST [5M]", category: "Telegram", rate: 0.28, min: 100, max: 500000 },
+        { id: 2477, name: "Telegram Post View - LAST 5 POST [5M]", category: "Telegram", rate: 4.62, min: 100, max: 500000 },
+        { id: 2478, name: "Telegram Post View - LAST 10 POST [5M]", category: "Telegram", rate: 7.50, min: 10, max: 10000000 },
+        { id: 2481, name: "Telegram Post View - LAST 100 POST [5M]", category: "Telegram", rate: 64.09, min: 10, max: 120000 },
+        { id: 2482, name: "Telegram Post Views [1 Post]", category: "Telegram", rate: 0.30, min: 10, max: 100000 },
+        { id: 2483, name: "Telegram Post Views [Last Post]", category: "Telegram", rate: 15.42, min: 100, max: 500000 },
+        { id: 2484, name: "Telegram Post View - LAST 1 POST [1M][Best]", category: "Telegram", rate: 15.59, min: 100, max: 500000 },
+        { id: 2487, name: "Telegram Post Views [1 Post]", category: "Telegram", rate: 0.29, min: 10, max: 150000 },
+        { id: 2448, name: "Telegram Auto Post Views [5 Future Posts]", category: "Telegram", rate: 1.87, min: 10, max: 1000000 },
+        { id: 2451, name: "Telegram Auto Post Views [50 Future Posts]", category: "Telegram", rate: 104.49, min: 50, max: 1000000 },
+        { id: 2452, name: "Telegram Auto Post Views [100 Future Posts]", category: "Telegram", rate: 34.36, min: 10, max: 1000000 },
+        { id: 3547, name: "Telegram Channel/Group Members [30days RG] - 50k/day", category: "Telegram", rate: 37.77, min: 10, max: 1000000 },
+        { id: 4979, name: "Telegram Members [Good Quality] 20k/day Speed", category: "Telegram", rate: 39.25, min: 10, max: 1000000 },
+        { id: 2688, name: "Telegram Reaction View", category: "Telegram", rate: 8.84, min: 10, max: 1000000 },
+
+        // Instagram
+        { id: 3544, name: "Instagram Followers High Quality & Good Profile [100k+/D]", category: "Instagram", rate: 374.08, min: 10, max: 1000000 },
+        { id: 7455, name: "Instagram Followers [Old Account & NonDrop] - 365D RG", category: "Instagram", rate: 398.41, min: 50, max: 500000 },
+        { id: 6451, name: "Instagram Indian Followers [Real Profiles Looking] - 2k/day", category: "Instagram", rate: 327.15, min: 20, max: 1000000 },
+        { id: 3513, name: "Bluetick Badge Verification for your Account Instagram", category: "Instagram", rate: 799.00, min: 1, max: 1, perOrder: true },
+        { id: 7258, name: "Instagram Real Saves [Best One & Fast] - Instant Start", category: "Instagram", rate: 5.92, min: 10, max: 30000 },
+        { id: 3329, name: "Instagram Story Views [Indian Profile]", category: "Instagram", rate: 11.15, min: 100, max: 15000 },
+        { id: 901, name: "Instagram Story Vote Poll (Yes)", category: "Instagram", rate: 16.86, min: 100, max: 100000 },
+        { id: 902, name: "Instagram Story Vote Poll (No)", category: "Instagram", rate: 16.87, min: 100, max: 100000 },
+        { id: 6458, name: "Instagram Random Comments [0% Drop] - 15k/day Speed", category: "Instagram", rate: 74.57, min: 5, max: 1000000 },
+        { id: 2286, name: "Instagram Shares | Super Instant Start | Speed 2M/D", category: "Instagram", rate: 0.07, min: 100, max: 2147483647 },
+        { id: 7222, name: "Instagram Real Shares [Good Quality] - Instant", category: "Instagram", rate: 0.13, min: 10, max: 217545811 },
+        { id: 6456, name: "Instagram Likes S1 [Non-Drop & Best Quality] - 30k/day Speed", category: "Instagram", rate: 27.88, min: 10, max: 300000 },
+        { id: 4065, name: "Instagram Like s3 [Non Drop] Likes 300k/Day", category: "Instagram", rate: 67.94, min: 1, max: 200000 },
+        { id: 3545, name: "Instagram Followers [Faster Server & Lifetime Guaranteed] - 100k/D", category: "Instagram", rate: 366.92, min: 10, max: 1000000 },
+        { id: 3311, name: "Instagram Followers [Old Account] 365days RG - 100k/D", category: "Instagram", rate: 261.45, min: 10, max: 10000000 },
+
+        // YouTube
+        { id: 2837, name: "YouTube Watchtime Working [60 Min+ Video] [500-1k/H Day]", category: "YouTube", rate: 1806.21, min: 100, max: 4000 },
+        { id: 3316, name: "Youtube Watch Time [30 Min Length Video] [30days RG] [1k/day]", category: "YouTube", rate: 1863.66, min: 100, max: 4000 },
+        { id: 746, name: "Youtube Subscribers [0-2% Drop] [LIFETIME]", category: "YouTube", rate: 3322.09, min: 100, max: 100000 },
+        { id: 2674, name: "Youtube Subscribers [30Days Refill with button] 100-200/day", category: "YouTube", rate: 3158.71, min: 100, max: 500000 },
+        { id: 6452, name: "Youtube Views [Non Drop & High Quality] A
